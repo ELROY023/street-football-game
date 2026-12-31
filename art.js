@@ -1,0 +1,56 @@
+/* Original line art used on clothes, walls, balls and skin. Drawn in a 100 x 200 box centred on 0,0. */
+const Art=(()=>{
+function dragon(g,x,y,h,col,ink,flip){
+  g.save();g.translate(x,y);g.scale(h/200*(flip?-1:1),h/200);g.lineJoin=g.lineCap='round';const N=90,P=[];
+  const at=t=>[Math.sin(t*6.1+.55)*(27+6*Math.sin(t*3)),-62+150*t],W=t=>t<.12?7+t*30:11*Math.pow(1-(t-.12)/.88,.75)+.6;
+  for(let i=0;i<=N;i++){const t=i/N,a=at(t),b=at(t+.004),l=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=-(b[1]-a[1])/l,ny=(b[0]-a[0])/l;P.push([a[0],a[1],nx,ny,W(t)])}
+  const S=(i,k)=>[P[i][0]+P[i][2]*P[i][4]*k,P[i][1]+P[i][3]*P[i][4]*k],poly=(pts,f=col,s=ink,w=1.6)=>{g.beginPath();pts.forEach(p=>g.lineTo(...p));g.closePath();if(f){g.fillStyle=f;g.fill()}if(s){g.strokeStyle=s;g.lineWidth=w;g.stroke()}},line=(pts,s,w)=>{g.beginPath();pts.forEach(p=>g.lineTo(...p));g.strokeStyle=s;g.lineWidth=w;g.stroke()};
+  // legs behind the body
+  const leg=(i,k,d)=>{const[a,b]=S(i,k*.4),e=[a+d*17,b+5],f=[a+d*21,b+18];line([[a,b],e,f],ink,9.5);line([[a,b],e,f],col,6.5);for(const q of[-.9,-.1,.7]){const c=[f[0]+Math.sin(q)*11*d,f[1]+Math.cos(q)*9];line([f,c],ink,5);line([f,c],col,2.6)}for(const q of[0,1,2])line([[e[0]-d*2,e[1]-3-q*3],[e[0]-d*9,e[1]-9-q*3]],col,2)};
+  leg(24,1,-1);leg(44,-1,1);leg(62,1,-1);
+  // spikes, body, belly bands, scales
+  for(let i=8;i<N-4;i+=3){const a=S(i,1),b=S(i+3,1),m=S(i+1,1),q=P[i+1],r=6*(1-i/N)+2.5;poly([a,[m[0]+q[2]*r,m[1]+q[3]*r-2],b],col,ink,1.2)}
+  poly([...P.map((_,i)=>S(i,1)),...P.map((_,i)=>S(N-i,-1))]);
+  line(P.map((_,i)=>S(i,-.35)).slice(3,N-6),ink,1);for(let i=4;i<N-8;i+=2)line([S(i,-.35),S(i,-1)],ink,1);
+  for(let i=4;i<N-10;i+=3)for(const k of[.0,.55]){const[a,b]=S(i+(k?1:0),k),r=P[i][4]*.27;g.beginPath();g.arc(a,b,r,0,3.14);g.strokeStyle=ink;g.lineWidth=.9;g.stroke()}
+  const T=S(N,0);for(const q of[-.7,0,.7])line([T,[T[0]+Math.sin(q)*12,T[1]+Math.cos(q)*13]],col,3);
+  // head, looking right
+  g.translate(P[0][0]+3,P[0][1]-8);g.scale(1.18,1.18);
+  for(const a of[[-14,-16],[-21,-7],[-23,4],[-18,14],[-9,20]])poly([[-3,-6],a,[-2,6]],col,ink,1.2);
+  for(const o of[0,6])line([[-2+o,-9],[-8+o,-19],[-15+o,-25]],ink,5),line([[-2+o,-9],[-8+o,-19],[-15+o,-25]],col,2.8);
+  poly([[-7,-7],[1,-12],[9,-10],[14,-7],[21,-9],[26,-5],[25,0],[17,1],[11,2],[13,5],[22,7],[20,11],[9,12],[0,10],[-7,6]]);
+  poly([[12,1],[25,0],[21,7],[12,5]],ink,null);for(const a of[14,18,22])poly([[a,0],[a+2,0],[a+1,4]],'#fff',null);
+  poly([[3,-7],[10,-5],[5,-3]],'#fff',ink,1);g.fillStyle=ink;g.beginPath();g.arc(6.5,-5,1.3,0,7);g.fill();line([[1,-10],[11,-8]],ink,1.8);
+  g.strokeStyle=col;g.lineWidth=1.7;g.beginPath();g.moveTo(24,-4);g.bezierCurveTo(38,-14,34,8,46,-2);g.moveTo(22,1);g.bezierCurveTo(34,8,28,20,40,18);g.stroke();for(const q of[2,6,10])line([[q,11],[q-3,20]],col,2);
+  g.restore()}
+function lion(g,x,y,h,ink){
+  g.save();g.translate(x,y);g.scale(h/200,h/200);g.lineJoin=g.lineCap='round';g.strokeStyle=g.fillStyle=ink;const L=(w,d)=>{g.lineWidth=w;g.stroke(new Path2D(d))},F=d=>g.fill(new Path2D(d));
+  for(let r=0;r<4;r++)for(let i=0;i<34;i++){const a=i/34*6.283+r*.09,k=1+.16*Math.sin(i*2.7+r),R0=44+r*8,R1=(66+r*11)*k,sx=.86,dn=Math.cos(a)<0?1.12:1;g.globalAlpha=.55+.15*r;g.lineWidth=2.6-r*.3;g.beginPath();g.moveTo(Math.sin(a)*R0*sx,-Math.cos(a)*R0*dn);g.quadraticCurveTo(Math.sin(a+.22)*(R0+R1)/2*sx,-Math.cos(a+.22)*(R0+R1)/2*dn,Math.sin(a+.06)*R1*sx,-Math.cos(a+.06)*R1*dn);g.stroke()}
+  g.globalAlpha=1;for(const s of[1,-1]){g.save();g.scale(s,1);F('M7-14Q17-22 28-15Q20-8 8-9Z');L(4,'M5-20Q18-30 32-20');L(2.4,'M8-24Q14-44 6-58M16-28Q26-42 20-56M34-12Q40 4 32 22M7-6Q12 10 13 22');F('M0 22L15 20Q13 32 2 36L0 36Z');L(3,'M0 36V44Q12 54 24 42');L(2,'M12 58Q6 64 0 64M8 68L4 88M16 62L16 82M24 54L30 72');for(let k=0;k<3;k++){g.beginPath();g.arc(17+k*5,37+(k%2)*4,1.4,0,7);g.fill()}L(1.6,'M22 38L44 34M22 42L44 44');F('M36-46Q48-58 52-42Q46-34 38-34Z');g.restore()}
+  g.restore()}
+/* repeatable all-over prints: same picture every time, so the shop card matches the shirt */
+const seq=n=>()=>(n=(n*16807)%2147483647)/2147483647;
+function camo(g,x,y,w,h,cols){const r=seq(77),u=Math.max(w,h);g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.fillStyle=cols[0];g.fillRect(x,y,w,h);for(let i=0;i<66;i++){const X=x+r()*w,Y=y+r()*h,s=u*(.035+r()*.05);g.fillStyle=cols[1+i%(cols.length-1)];g.beginPath();for(let k=0;k<4;k++){const a=X+(r()-.5)*s*3,b=Y+(r()-.5)*s*1.6;g.moveTo(a+s,b);g.ellipse(a,b,s*(.6+r()*.8),s*(.35+r()*.4),r()*3,0,7)}g.fill()}g.restore()}
+function bolts(g,x,y,w,h,base,c1,c2){const r=seq(91);g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.fillStyle=base;g.fillRect(x,y,w,h);for(let i=0;i<16;i++){const X=x+r()*w,Y=y+r()*h,q=g.createRadialGradient(X,Y,0,X,Y,w*.3);q.addColorStop(0,i%2?c1+'88':'#00000055');q.addColorStop(1,'#0000');g.fillStyle=q;g.fillRect(x,y,w,h)}g.lineCap=g.lineJoin='round';for(let i=0;i<9;i++){const p=[];let X=x+r()*w,Y=y+r()*h*.7;for(let k=0;k<7;k++){p.push([X,Y]);X+=(r()-.5)*w*.24;Y+=h*(.03+r()*.07)}for(const[l,c]of[[.03,c1+'66'],[.012,c1],[.005,c2]]){g.lineWidth=w*l;g.strokeStyle=c;g.beginPath();p.forEach(a=>g.lineTo(...a));g.stroke()}}g.restore()}
+function bull(g,x,y,s,c,ink){g.save();g.translate(x,y);g.scale(s/100,s/100);g.fillStyle=c;const f=d=>g.fill(new Path2D(d));for(const k of[1,-1]){g.save();g.scale(k,1);f('M10-20Q34-18 40-40Q44-52 36-62Q62-46 54-22Q46-4 18-4Z');f('M20-4L40-2Q34 10 20 8Z');g.restore()}f('M-20-22Q0-32 20-22L16 14L10 40Q0 50-10 40L-16 14Z');g.fillStyle=ink;for(const k of[1,-1]){g.save();g.scale(k,1);f('M5-2L15-8L13 4Z');f('M2 32L8 28L7 36Z');g.restore()}f('M-3-20L3-20L1 18L-1 18Z');g.restore()}
+/* single tattoos in a 100 x 130 box centred on 0,0; ink = needle colour, skin = what shows between the lines */
+const TAT=(()=>{const P=d=>new Path2D(d),two=(g,f)=>{for(const k of[1,-1]){g.save();g.scale(k,1);f(k);g.restore()}};
+  const kit=(g,ink,skin)=>({L:(w,d)=>{g.strokeStyle=ink;g.lineWidth=w;g.stroke(P(d))},F:d=>{g.fillStyle=ink;g.fill(P(d))},C:d=>{g.fillStyle=skin;g.fill(P(d))},S:(d,a)=>{g.save();g.globalAlpha*=a;g.fillStyle=ink;g.fill(P(d));g.restore()}});
+  const crown=(g,ink,skin,x,y,k)=>{const{L,F,C,S}=kit(g,ink,skin);g.save();g.translate(x,y);g.scale(k,k);const o='M-34 16L-46-14L-26 0L-22-24L-8-2L0-32L8-2L22-24L26 0L46-14L34 16Q0 24-34 16Z';C(o);S(o,.22);L(3,o);
+    S('M-34 16L-46-14L-30-3L-26 17ZM-8-2L0-32L0 19L-10 18ZM26 0L22-24L14 18L24 17Z',.45);C('M-35 14Q0 23 35 14L33 25Q0 34-33 25Z');L(2.6,'M-35 14Q0 23 35 14L33 25Q0 34-33 25Z');for(const[a,b]of[[-24,21.500],[-12,24],[0,24.500],[12,24],[24,21.500]])F(`M${a-4} ${b}L${a} ${b-3.5}L${a+4} ${b}L${a} ${b+3.5}Z`);
+    for(const[a,b,r]of[[-47,-17,3.6],[-22,-27,3.6],[0,-36,4.6],[22,-27,3.6],[47,-17,3.6]]){g.beginPath();g.arc(a,b,r,0,7);g.fillStyle=ink;g.fill();g.beginPath();g.arc(a-r*.3,b-r*.3,r*.32,0,7);g.fillStyle=skin;g.fill()}g.restore()};
+  const rose=(g,ink,skin,x,y,r)=>{g.save();g.translate(x,y);g.lineJoin='round';for(let k=6;k>0;k--){const q=r*k/6,m=k>2?5:3,a0=k*.95,p=new Path2D;for(let i=0;i<=60;i++){const a=i/60*6.2832,u=q*(1+.15*Math.cos(m*(a-a0)));p.lineTo(Math.cos(a)*u,Math.sin(a)*u)}p.closePath();g.fillStyle=skin;g.fill(p);const h=g.createRadialGradient(0,0,q*.35,0,0,q*1.1);h.addColorStop(0,ink);h.addColorStop(1,skin);g.save();g.globalAlpha*=.6;g.fillStyle=h;g.fill(p);g.restore();g.strokeStyle=ink;g.lineWidth=1.9;g.stroke(p)}g.restore()};
+  const leaf=(g,ink,skin,x,y,a,l)=>{const{L,C,S}=kit(g,ink,skin);g.save();g.translate(x,y);g.rotate(a);g.scale(l/30,l/30);const o='M0 0Q12-13 30 0Q12 13 0 0Z';C(o);S('M0 0Q12 13 30 0Z',.6);L(2,o+'M0 0L26 0M8 0L13-5M15 0L20-4M8 0L13 5M15 0L20 4');g.restore()};
+  return{
+  kcrown:(g,i,s)=>crown(g,i,s,0,0,1.02),
+  kinglion:(g,i,s)=>{lion(g,0,20,98,i);crown(g,i,s,0,-39,.66)},
+  tiger:(g,i,s)=>{const{L,F,C,S}=kit(g,i,s);const o='M0-46Q22-48 32-38Q44-54 48-40Q50-28 41-22Q46-4 38 12L42 26L30 30Q26 48 12 56Q0 60-12 56Q-26 48-30 30L-42 26L-38 12Q-46-4-41-22Q-50-28-48-40Q-44-54-32-38Q-22-48 0-46Z';C(o);S(o,.10);L(2.8,o);two(g,()=>{F('M4-44L8-26L12-43ZM17-42L15-26L25-39ZM40-16L26-12L41-6ZM41 0L27 0L39 8ZM36 15L26 12L33 24ZM3-24Q8-20 6-10L3-14Z');F('M7-10Q18-20 29-14Q23-3 10-4Z');C('M13-9Q19-15 25-12Q20-6 14-7Z');F('M18-13L21-13L20-6L18-7Z');L(2.4,'M6-14Q18-26 32-18M9-2Q12 8 9 14');F('M0 12L10 12Q9 19 0 22Z');L(2.2,'M9 16Q22 18 25 30M12 22L36 18M13 26L37 27');F('M0 26Q12 20 21 30Q21 46 9 51L0 52Z');C('M8 27L15 28L12 41ZM7 50L11 49L9 41Z');S('M36-40Q44-48 45-38Q44-30 38-30Z',.8)});C('M-6 45Q0 38 6 45Q4 51 0 51Q-4 51-6 45Z');L(1.6,'M0 21L0 27')},
+  compass:(g,i,s)=>{const{L}=kit(g,i,s);const ring=(r,w)=>{g.beginPath();g.arc(0,0,r,0,7);g.strokeStyle=i;g.lineWidth=w;g.stroke()};ring(37,2.6);ring(31,1.3);for(let k=0;k<48;k++){const a=k*Math.PI/24;g.beginPath();g.moveTo(Math.sin(a)*31,Math.cos(a)*31);g.lineTo(Math.sin(a)*(k%4?34:37),Math.cos(a)*(k%4?34:37));g.lineWidth=1.2;g.stroke()}
+    const ray=(a,r,w)=>{g.save();g.rotate(a);for(const k of[1,-1]){g.beginPath();g.moveTo(0,-r);g.lineTo(k*w,-w);g.lineTo(0,0);g.closePath();g.fillStyle=k>0?i:s;g.fill();g.strokeStyle=i;g.lineWidth=1.8;g.stroke()}g.restore()};for(let k=0;k<4;k++)ray(k*Math.PI/2+Math.PI/4,30,6);for(let k=0;k<4;k++)ray(k*Math.PI/2,k%2?48:57,8.5);g.beginPath();g.arc(0,0,4,0,7);g.fillStyle=s;g.fill();g.stroke();L(3,'M-4-58L0-64L4-58')},
+  wings:(g,i,s)=>{g.scale(.88,.88);const{L,F,C,S}=kit(g,i,s);two(g,()=>{const f=(x,y,a,l,w)=>{g.save();g.translate(x,y);g.rotate(a);const o=`M0 0Q${w} ${l*.3} ${w*.7} ${l*.8}Q${w*.3} ${l} 0 ${l}Q${-w*.6} ${l*.7} ${-w*.5} ${l*.25}Z`;C(o);S(o,.18);L(1.8,o);L(1.1,`M0 2L${w*.1} ${l*.9}M0 ${l*.35}L${w*.55} ${l*.55}M0 ${l*.55}L${w*.5} ${l*.75}`);g.restore()};
+    for(let k=0;k<9;k++)f(38-k*3.6,-36+k*5.2,-.30+k*.055,66-k*4.6,7);for(let k=0;k<8;k++)f(37-k*3.6,-41+k*5,-.24+k*.07,36-k*2,6);for(let k=0;k<7;k++)f(35-k*3.7,-45+k*5.2,-.15+k*.08,19-k*.7,5);C('M7 6Q8-30 30-50Q40-56 43-46Q40-38 30-34Q16-22 13 4Z');S('M7 6Q8-30 30-50Q40-56 43-46Q40-38 30-34Q16-22 13 4Z',.5);L(2.4,'M7 6Q8-30 30-50Q40-56 43-46Q40-38 30-34Q16-22 13 4Z')})},
+  tdragon:(g,i,s)=>dragon(g,-2,0,108,i,s),
+  roses:(g,i,s)=>{for(const[x,y,a,l]of[[24,-34,-.7,28],[-22,-30,3.700,30],[34,14,.2,20],[-30,12,2.9,22],[22,42,.8,24],[-14,46,2.200,26],[4,48,1.5,22]])leaf(g,i,s,x,y,a,l);rose(g,i,s,12,-28,25);rose(g,i,s,-15,8,22);rose(g,i,s,17,25,18)},
+  skull:(g,i,s)=>{const{L,F,C,S}=kit(g,i,s);const o='M0-28Q34-28 38 2Q39 16 30 24Q30 34 24 36L22 54Q0 62-22 54L-24 36Q-30 34-30 24Q-39 16-38 2Q-34-28 0-28Z';C(o);S(o,.10);L(2.8,o);two(g,()=>{F('M8 4Q24-4 29 8Q29 22 18 23Q8 22 7 12Z');F('M0 20L6 33Q3 36 0 33Z');S('M38 2Q39 16 30 24Q32 8 26-16Q36-10 38 2Z',.6);S('M24 27Q28 34 22 38L21 52L15 40Z',.55);L(2,'M10-1Q22-9 31 2M23 27Q18 34 16 38');for(const x of[0,6.500,13])L(1.8,`M${x} 38L${x} 55`)});L(2.2,'M-20 38Q0 42 20 38M-19 46Q0 51 19 46');L(1.6,'M-14-14L-10-6L-14 0M-18-10L-12-8');crown(g,i,s,0,-38,.72)},
+  tribal:(g,i,s)=>{const{F}=kit(g,i,s);F('M-6 62Q-34 34-14 4Q-2-14 14-24Q30-36 26-62Q46-34 28-14Q18-2 6 8Q-12 24-6 62Z');F('M4 56Q-8 30 14 14Q34 2 42-18Q46 8 26 20Q8 32 4 56Z');F('M-16 40Q-44 16-28-12Q-18-28-2-34Q8-42 8-60Q20-38 2-24Q-14-14-18 0Q-24 18-16 40Z');F('M-32 14Q-48-10-34-30Q-26-42-16-48Q-18-36-26-26Q-36-12-32 14Z');F('M14 46Q14 32 30 28Q40 24 44 14Q44 32 30 36Q18 38 14 46Z')}}})();
+return{dragon,lion,camo,bolts,bull,TAT}})();

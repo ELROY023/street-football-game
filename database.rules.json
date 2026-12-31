@@ -1,0 +1,54 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "saves": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['j','t'])",
+        "j": { ".validate": "newData.isString() && newData.val().length < 60000" },
+        "t": { ".validate": "newData.isNumber()" },
+        "$other": { ".validate": false }
+      }
+    },
+    "leaders": {
+      ".read": "auth != null",
+      ".indexOn": "pts",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['n','h','c','pts','w','g'])",
+        "n": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 14" },
+        "h": { ".validate": "newData.isString() && newData.val().length <= 12" },
+        "c": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5" },
+        "pts": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000000" },
+        "w": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000000" },
+        "g": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000000" },
+        "$other": { ".validate": false }
+      }
+    },
+    "config": {
+      "league": {
+        ".read": true,
+        ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+        "name": { ".validate": "newData.isString() && newData.val().length <= 24" },
+        "$other": { ".validate": false }
+      }
+    },
+    "admins": {
+      "$uid": { ".read": "auth != null && auth.uid === $uid" }
+    },
+    "rooms": {
+      "$room": {
+        ".read": "auth != null && $room.matches(/^(lobby|kr-[0-9][0-9][0-9][0-9])$/)",
+        "$peer": {
+          ".write": "auth != null && $room.matches(/^(lobby|kr-[0-9][0-9][0-9][0-9])$/) && $peer.length === 16 && (!data.exists() || data.child('u').val() === auth.uid) && (!newData.exists() || newData.child('u').val() === auth.uid)",
+          ".validate": "newData.hasChild('u')",
+          "u": { ".validate": "newData.isString()" },
+          "d": { "$k": { ".validate": "$k.length <= 4 && newData.isString() && newData.val().length <= 4096" } },
+          "$other": { ".validate": false }
+        }
+      }
+    }
+  }
+}
