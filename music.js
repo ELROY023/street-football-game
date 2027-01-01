@@ -1,7 +1,7 @@
 /* Background music. Starts on the first tap (browsers do not allow sound before that) and stops when the page is hidden.
    To add a track: put the file in music/ and add a line to L. */
 const Music=(()=>{
-const L=[['1','קצב 1','music/rush1.mp3'],['2','קצב 2','music/rush2.mp3'],['3','קצב 3','music/rush3.mp3']],V=[.16,.34,.6],KEY='slil-music';
+const L=[['1','Soccer samba','music/rush1.mp3'],['2','World Football','music/rush2.mp3'],['3','Soccer song','music/rush3.mp3']],V=[.16,.34,.6],KEY='slil-music';
 let t='mix',v=1,cur=0,el=null,gain=null,cx=null,woke=false,muted=false,bad=0;
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o.t=='off'||o.t=='mix'||L.some(x=>x[0]==o.t))t=o.t;if(V[o.v])v=o.v}catch(e){}
 cur=t=='mix'?Math.floor(Math.random()*L.length):Math.max(0,L.findIndex(x=>x[0]==t));
