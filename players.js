@@ -125,7 +125,7 @@ function pose(p,dt,time,o={}){
   const m=p.m,b=m.b,vf=p.vx*Math.sin(p.f)+p.vz*Math.cos(p.f),vs=p.vx*Math.cos(p.f)-p.vz*Math.sin(p.f),v=Math.hypot(vf,vs),r=cl(v/5.5,0,1),am=r*cl(.62+v*.045,0,1.05);
   m.ph+=dt*v/(1.15+.29*v)*(vf<-.5?-1:1);const t=m.ph,A={},id=1-r,br=Math.sin(time*2.4+p.i*2);
   const L=(s,q)=>{A['h'+s]=-(cur(HIP,t+q)*am+id*.30);A['k'+s]=cur(KNEE,t+q)*am+id*.52;A['f'+s]=-(cur(ANK,t+q)*am)+id*-(-.30+.52);A['o'+s]=.03+id*.08};L('L',0);L('R',.5);
-  const sw=Math.sin((t+.05)*6.283);A.uL=cl(sw*.85*am,-1.2,1)+id*-.12;A.uR=-sw*.85*am+id*-.12;A.eL=-(1.45*r+id*.55)-sw*.25*r;A.eR=-(1.45*r+id*.55)+sw*.25*r;A.zL=.04+id*.16;A.zR=.04+id*.16;A.wL=A.wR=0;
+  const sw=Math.sin((t+.05)*6.283);A.uL=cl(sw*.85*am,-1.2,1)+id*-.12;A.uR=-sw*.85*am+id*-.12;A.eL=-(1.45*r+id*.55)-sw*.25*r;A.eR=-(1.45*r+id*.55)+sw*.25*r;A.zL=.04+id*.16;A.zR=.04+id*.16;A.wL=A.wR=A.vL=A.vR=0;
   A.sx=.10*r+.03*v*r*.5+id*(.17+br*.012);A.sy=-sw*.22*am;A.py=sw*.13*am;A.sz=cl(vs*-.02,-.15,.15);A.hx=-A.sx*.75;A.hy=o.look||0;A.rx=0;A.ry=0;A.rz=0;A.lift=.035*r*Math.abs(Math.cos(t*6.283*1));A.air=0;let sp=16;
   const legs=(hL,kL,hR,kR)=>{A.hL=hL;A.kL=kL;A.hR=hR;A.kR=kR;A.fL=A.fR=.35},arms=(uL,uR,z,e)=>{A.uL=uL;A.uR=uR;A.zL=A.zR=z;A.eL=A.eR=e};
   if(o.chg){A.hR=.75*o.chg;A.kR=1.5*o.chg;A.zL=1.0;A.uR=-.6;A.sy=-.35*o.chg}
@@ -142,13 +142,24 @@ function pose(p,dt,time,o={}){
     case'dive':{const s=vs>0?-1:1;A.rz=s*1.25*q;arms(-2.75,-2.75,.1,-.15);legs(-.25,.5,.1,.9);A.air=3;A.up=q*3;sp=40;break}
     case'stand':legs(-.04,.06,.02,.05);A.hL=-.98;A.kL=1.22;A.fL=-.18;A.fR=-.03;A.oL=.02;A.oR=-.05;arms(.05,.10,.12,-.42);A.sx=.0;A.sy=.12;A.hx=-.10;A.air=4;break;
     case'squat':legs(-2.02,2.30,-1.86,2.16);A.fL=-.25;A.fR=-.28;A.oL=.30;A.oR=.34;A.uR=-1.12;A.eR=-.30;A.zR=-.12;A.uL=-.88;A.eL=-1.25;A.zL=.02;A.sx=.62;A.sy=.10;A.hx=-.62;A.air=0;break;
+    /* goal celebrations, one per character (cel = person number). s = seconds since the goal */
+    case'cel':{const s=k*p.aD,at=(a,b)=>cl((s-a)/(b-a),0,1),hop=(f,h)=>h*Math.abs(Math.sin(s*f)),S1=(f,z=0)=>Math.sin(s*f+z),out=at(p.aD-.25,p.aD);sp=18;switch(p.cel){
+      case 0:/* crown: both hands set a crown on the head, slow proud sway */arms(-2.95,-2.95,-.6,-1.4);A.vL=A.vR=1.57;A.sx=-.12;A.hx=-.22;A.sz=S1(5)*.07;A.ry=S1(2.5)*.25;A.lift=s<.35?.4*Math.sin(s/.35*3.14):0;break;
+      case 1:/* backflip, then arms wide */if(s<.85){const q=at(.12,.78);A.rx=-q*6.283;A.lift=1.35*Math.sin(q*3.14);legs(-1.5,1.9,-1.5,1.9);arms(-1.2,-1.2,.5,-.9);A.air=1;sp=60}else{arms(-.1,-.1,1.55,-.15);A.sx=-.22;A.hx=-.3;A.hL=-.25;A.hR=.18;A.kL=.25;A.kR=.2}break;
+      case 2:/* street dance: bounce, hips and crossing arms */{const q=S1(9);A.sz=q*.16;A.ry=q*.35;A.lift=hop(9,.14);legs(-.5-.35*Math.max(0,q),.9+.5*Math.max(0,q),-.5-.35*Math.max(0,-q),.9+.5*Math.max(0,-q));A.fL=A.fR=-.35;A.uL=-.9+q*.9;A.uR=-.9-q*.9;A.eL=A.eR=-1.3;A.zL=A.zR=.45;A.hy=q*.3;break}
+      case 3:/* hand to the ear, other hand on the hip */A.uR=-1.15;A.eR=-2.25;A.zR=.12;A.vR=.55;A.uL=.35;A.eL=-1.35;A.zL=.75;A.vL=.5;legs(-.06,.1,.12,.12);A.fL=A.fR=0;A.oL=.16;A.oR=.1;A.sx=-.08;A.hx=-.05;A.hy=S1(2.6)*.45;break;
+      case 4:/* knee slide with open arms */legs(-.25,2.15,-.25,2.15);A.fL=A.fR=.9;A.oL=A.oR=.2;arms(-.5,-.5,1.35,-.2);A.sx=-.32;A.hx=-.45;A.air=5;A.sz=S1(7)*.05;break;
+      case 5:/* drums on the chest, then a roar */legs(-.55,.9,-.55,.9);A.fL=A.fR=-.35;A.oL=A.oR=.34;if(s<1.5){const q=S1(17);A.uL=-.55-.25*q;A.uR=-.55+.25*q;A.eL=-1.95-.35*q;A.eR=-1.95+.35*q;A.zL=A.zR=.55;A.vL=A.vR=.85;A.sx=.12;A.hx=-.15}else{arms(-.9,-.9,1.15,-1.5);A.sx=-.25;A.hx=-.42;A.lift=hop(14,.05)}break;
+      case 6:/* flying kick, then a dragon stance */if(s<.75){const q=at(.05,.72);A.lift=1.1*Math.sin(q*3.14);A.air=1;legs(-1.5,2.0,-1.62,q>.15&&q<.85?.05:1.5);arms(-.5,-.9,.6,-1.5);A.sx=-.25;A.ry=.5*Math.sin(q*3.14);sp=34}else{legs(-1.05,1.45,.35,.5);A.fL=-.4;A.fR=0;A.oL=.25;A.oR=.3;A.uL=-1.45;A.eL=-.35;A.zL=.15;A.uR=-2.5;A.eR=-1.2;A.zR=-.45;A.vR=.8;A.sy=.3;A.sx=.08;A.hx=-.1}break;
+      default:/* big heart over the head, one knee up, then a wave */if(s<1.7){arms(-3.05,-3.05,-.55,-1.15);A.vL=A.vR=1.57;legs(-.05,.08,-1.25,1.9);A.fL=0;A.sz=S1(6)*.10;A.lift=hop(6,.1)}else{A.uR=-2.7;A.eR=-.5;A.zR=.3+S1(13)*.35;A.uL=.2;A.zL=.5;A.eL=-1.3;A.sx=.05}}
+      if(out>0&&p.cel!=4)A.lift*=1-out;break}
     case'joy':{const w=(p.i%3);if(w==0){arms(-2.7+Math.sin(time*13)*.2,-2.7-Math.sin(time*13)*.2,.25,-.25);A.lift=.25*Math.abs(Math.sin(time*8.5))}else if(w==1){arms(0,0,1.45,-.1);A.sx=-.25;A.hx=-.3}else{A.uR=-2.6+Math.sin(time*16)*.35;A.eR=-1.2;A.zL=.5;A.lift=.18*Math.abs(Math.sin(time*7))}break}}}
   const k=1-Math.exp(-dt*sp),a=m.a;for(const q in A)a[q]=a[q]===undefined||q=='ry'||q=='rx'&&p.anim=='flip'&&p.aT>0?A[q]:a[q]+(A[q]-a[q])*k;
   if(!(p.aT>0&&p.anim=='flip')&&a.rx<-3)a.rx+=6.283;
-  for(const[s,g]of[['L',1],['R',-1]]){b['thigh'+s].rotation.set(a['h'+s],0,g*a['o'+s]);b['shin'+s].rotation.x=Math.max(0,a['k'+s]);b['foot'+s].rotation.x=a['f'+s];b['uarm'+s].rotation.set(a['u'+s],0,g*a['z'+s],'ZXY');b['farm'+s].rotation.set(a['e'+s],g*-(m.tw||0),0);b['clav'+s].rotation.z=g*Math.max(0,-a['u'+s]-1.2)*.22}
+  for(const[s,g]of[['L',1],['R',-1]]){b['thigh'+s].rotation.set(a['h'+s],0,g*a['o'+s]);b['shin'+s].rotation.x=Math.max(0,a['k'+s]);b['foot'+s].rotation.x=a['f'+s];b['uarm'+s].rotation.set(a['u'+s],-g*a['v'+s],g*a['z'+s],'ZXY');b['farm'+s].rotation.set(a['e'+s],g*-(m.tw||0),0);b['clav'+s].rotation.z=g*Math.max(0,-a['u'+s]-1.2)*.22}
   b.pelvis.rotation.set(a.sx*.25,a.py,0);b.spine1.rotation.set(a.sx*.25,a.sy*.3-a.py*.5,a.sz);b.spine2.rotation.set(a.sx*.25,a.sy*.35,0);b.chest.rotation.set(a.sx*.25,a.sy*.35-a.py*.5,0);b.neck.rotation.set(a.hx*.4,a.hy*.4-a.sy*.5,0);b.head.rotation.set(a.hx*.6,a.hy*.6-a.sy*.5,0);
   // plant the lower foot on the ground
   const reach=s=>m.dy+m.th*Math.cos(a['h'+s]+a.sx*.25)+m.sn*Math.cos(a['h'+s]+a['k'+s]+a.sx*.25)+m.an+Math.max(0,Math.sin(a['h'+s]+a['k'+s]+a['f'+s]))*1.4,st=Math.max(reach('L'),reach('R'));
-  let y=A.air==2?m.hip*(1-.80*Math.min(1,Math.abs(a.rx)/1.12))+0:A.air==1?m.hip:A.air==3?m.hip+(A.up||0):A.air==4?reach('R'):st;y+=a.lift/S*1;m.y=m.y===undefined?y:m.y+(y-m.y)*(1-Math.exp(-dt*28));
+  let y=A.air==2?m.hip*(1-.80*Math.min(1,Math.abs(a.rx)/1.12))+0:A.air==1?m.hip:A.air==3?m.hip+(A.up||0):A.air==4?reach('R'):A.air==5?m.dy+m.th*Math.cos(a.hL+a.sx*.25)+.45:st;y+=a.lift/S*1;m.y=m.y===undefined?y:m.y+(y-m.y)*(1-Math.exp(-dt*28));
   m.rig.position.y=m.y;m.rig.rotation.set(a.rx,a.ry,a.rz,'YXZ');m.g.position.set(p.x,p.y,p.z);m.g.rotation.y=p.f}
 return{load,need,light,make,pose,dispose,S,HERO0,crown,has:i=>!!skins[i]}})();
