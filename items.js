@@ -47,10 +47,12 @@ SHOP.shoe.push(['pgold','נעלי זהב הרחוב',0,{a:'#16171b',b:'#f2bd16',
 SHOP.hat.push(['pgold','כובע זהב הרחוב',0,{kind:'cap',a:'#e0ae2c',c:'#17181c'},'street_gold']);
 SHOP.acc.push(['pgold','משקפי זהב הרחוב',0,{kind:'glass',a:'#e0ae2c',l:'#17181c'},'street_gold']);
 const find=(c,id)=>SHOP[c].find(i=>i[0]==id)||SHOP[c][0];
-const gear=(eq,h)=>{const g={ear:h.ear};for(const c in CAT){const v=find(c,eq[c])[3];if(v)g[c]=v}if(g.wrist&&g.wrist.two)g.wrist2=g.wrist.two;g.kitSock=eq.bot=='kit';return g};
+/* build: how bought points show on the body. a = upper body, l = legs, t = armband level */
+const build=u=>{u=u||{};const n=k=>u[k]||0,s=Object.values(u).reduce((a,b)=>a+b,0);return{a:Math.min(1,n('phys')/14),l:Math.min(1,(n('pace')+n('shot'))/16),t:s>=30?3:s>=15?2:s>=5?1:0}};
+const gear=(eq,h,b)=>{const g={ear:h.ear,build:b};for(const c in CAT){const v=find(c,eq[c])[3];if(v)g[c]=v}if(g.wrist&&g.wrist.two)g.wrist2=g.wrist.two;g.kitSock=eq.bot=='kit';return g};
 /* bought items add a little: speed, accuracy, style. Points follow price, split by what the item is */
 const BW={top:[1,0,2],bot:[2,0,0,1],shoe:[2,1,0],hat:[0,1,2],chain:[0,0,1],wrist:[0,2,1],tat:[0,0,2,1],ball:[1,2,0],acc:[0,2,1]};
 const bonus=(c,id)=>{const p=find(c,id)[2],w=BW[c],o=[0,0,0,0];let n=p?Math.max(1,Math.min(4,Math.round(p/130))):0;for(let k=0;n>0;n--){let b=0,m=-9;for(let i=0;i<4;i++)if(w[i]&&w[i]/(o[i]+1)>m){m=w[i]/(o[i]+1);b=i}o[b]++}return o};
 const upCost=v=>v>=99?0:v<85?40:v<92?70:v<96?120:200;
 const COURTS=[['','מגרש שכונתי',0],['asphalt','מגרש אספלט',180],['grass','מגרש דשא',220],['park','מגרש פארק',240],['beach','מגרש חוף',250],['rain','מגרש גשם',280],['hall','אולם',300],['winter','מגרש חורף',320],['roof','מגרש גג',350],['cage','כלוב ניאון',380],['vip','מגרש VIP',450],['stadium','אצטדיון',600],['neon','מגרש מיוחד',800]];
-return{LOOK,COURTS,bonus,STAT,HEROES,AB,CAT,SHOP,find,gear,upCost}})();
+return{build,LOOK,COURTS,bonus,STAT,HEROES,AB,CAT,SHOP,find,gear,upCost}})();
