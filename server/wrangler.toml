@@ -5,5 +5,5 @@ compatibility_date = "2026-10-01"
 [vars]
 FIREBASE_PROJECT = "street-football-978c4"
 DATABASE_URL = "https://street-football-978c4-default-rtdb.europe-west1.firebasedatabase.app"
-PACKAGE_NAME = "io.github.elroy023.streetfootball"
+PACKAGE_NAME = "com.esmedia.streetfootball"
 ORIGIN = "https://elroy023.github.io"
