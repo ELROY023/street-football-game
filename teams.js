@@ -23,4 +23,7 @@ const L=[
  {id:'elt',city:'אילת',club:'אלמוגי אילת',col:0x12b3b6,ink:'#06282b',kit:{a:'#f4f7f6',b:'#12b3b6',c:'#ff5b4a',pat:'fade',n:'#ff5b4a',nb:'#fff',sh:'#12b3b6',sc:'#fff',so:'#f4f7f6',boot:'#ff5b4a'}}];
 const GK=[{a:'#ff7a1a',b:'#e8640a',c:'#1c1c22',pat:'hoops',n:'#1c1c22',nb:'#ffd0a8',sh:'#1c1c22',sc:'#ff7a1a',so:'#ff7a1a',boot:'#17181c'},{a:'#7a55c7',b:'#6643b0',c:'#1c1c22',pat:'hoops',n:'#fff',nb:'#2c1a55',sh:'#1c1c22',sc:'#7a55c7',so:'#7a55c7',boot:'#fff'}];
 for(const k of GK)k.cut='tee';for(const t of L){t.kit.cut='tee';t.crest=C[t.id];t.kit.crest=t.crest;const c=document.createElement('canvas');c.width=c.height=192;t.crest(c.getContext('2d'),96,94,82);t.img=c.toDataURL()}
-return{L,GK}})();
+/* supporters' backgrounds: colours only, no real club names or crests. id, colour, second colour, label */
+const FANS=[['yb','#ffd21f','#17479e','צהוב כחול'],['rw','#d4152c','#f6f4ef','אדום לבן'],['gw','#0f8a4b','#f6f4ef','ירוק לבן'],['yk','#f5c518','#17171b','צהוב שחור'],['bw','#1a5fd0','#f6f4ef','כחול לבן'],['ry','#d4152c','#ffd21f','אדום צהוב'],['rk','#d4152c','#17171b','אדום שחור'],['ok','#ff7a1a','#17171b','כתום שחור']];
+const fan=id=>FANS.find(f=>'fan-'+f[0]==id);
+return{L,GK,FANS,fan}})();
