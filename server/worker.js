@@ -1,6 +1,6 @@
 /* Cloudflare Worker: checks a Google Play purchase with Google, then records it for the player.
    Secrets/vars: SERVICE_ACCOUNT (JSON key), FIREBASE_PROJECT, DATABASE_URL, PACKAGE_NAME, ORIGIN. */
-const SKU={legend_bundle:'once',street_gold:'once',street_legend:'once',stangot_500:'pack',stangot_1200:'pack',stangot_3000:'pack'};
+const SKU={legend_bundle:'once',street_gold:'once',street_legend:'once',skills_all:'once',skill_run:'once',skill_pass:'once',skill_tackle:'once',skill_spin:'once',skill_shot:'once',stangot_500:'pack',stangot_1200:'pack',stangot_3000:'pack'};
 const JWKS='https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
 const RSA={name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},enc=new TextEncoder,unb=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 class Stop extends Error{constructor(status,code){super(code);this.status=status;this.code=code}}

@@ -7,13 +7,19 @@ const SKUS=[
  {id:'legend_bundle',kind:'once',gives:['street_gold','street_legend'],n:'מלך השכונה',d:'זהב הרחוב ושחקן אגדה ביחד, במחיר מוזל',ils:29.9,was:34.8},
  {id:'street_gold',kind:'once',gives:['street_gold'],n:'זהב הרחוב',d:'סט מלא בשחור וזהב: חולצה, טרנינג, נעליים, כובע ומשקפיים. מראה בלבד, לכל הדמויות',ils:14.9},
  {id:'street_legend',kind:'once',gives:['street_legend'],n:'שחקן אגדה',d:'יכולת מיוחדת: מד העוצמה מתמלא פי 1.4, הדאש נטען מהר ב-25%, ועוד 20% סטנגות בסוף משחק',ils:19.9},
+ {id:'skills_all',kind:'skill',gives:['sk_run','sk_pass','sk_tackle','sk_spin','sk_shot'],n:'כל המיומנויות',d:'חמש המיומנויות ביחד, במחיר מוזל',ils:19.9,was:31.5},
+ {id:'skill_run',kind:'skill',gives:['sk_run'],n:'ספרינט רחוב',ils:4.9},
+ {id:'skill_pass',kind:'skill',gives:['sk_pass'],n:'פס מדויק',ils:5.9},
+ {id:'skill_tackle',kind:'skill',gives:['sk_tackle'],n:'תיקול נקי',ils:5.9},
+ {id:'skill_spin',kind:'skill',gives:['sk_spin'],n:'סיבוב קסם',ils:6.9},
+ {id:'skill_shot',kind:'skill',gives:['sk_shot'],n:'בעיטה עוצמתית',ils:7.9},
  {id:'stangot_500',kind:'pack',coins:500,n:'500 סטנגות',ils:4.9},
  {id:'stangot_1200',kind:'pack',coins:1200,n:'1,200 סטנגות',ils:9.9},
  {id:'stangot_3000',kind:'pack',coins:3000,n:'3,000 סטנגות',ils:19.9}];
 const by=id=>SKUS.find(s=>s.id==id),uid=()=>S&&S.uid||'';
 let p={},svc=null,prices={},busy='',msg='',ui=()=>{},credit=()=>{};
 const read=()=>{try{/* offline, the account is not known yet, so the last one on this device counts */const o=JSON.parse(localStorage.getItem(KEY)||'{}');p=o.uid&&o.uid==(uid()||localStorage.getItem('slil-uid'))&&o.p||{}}catch(e){p={}}},keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({uid:uid(),p}))}catch(e){}};
-const has=g=>Object.values(p).some(id=>{const s=by(id);return!!s&&s.kind=='once'&&s.gives.includes(g)});
+const has=g=>Object.values(p).some(id=>{const s=by(id);return!!s&&s.gives&&s.gives.includes(g)});
 /* adds every paid pack to this career once; sv.paid travels with the save, so other devices do not add it again */
 function collect(sv){sv.paid=sv.paid||{};let n=0;for(const k in p){const s=by(p[k]);if(s&&s.coins&&!sv.paid[k]){sv.paid[k]=1;n+=s.coins}}sv.coins+=n;return n}
 const price=s=>prices[s.id]||`₪${s.ils.toFixed(2)}`;

@@ -21,13 +21,13 @@ const AB={
  dragon:{n:'דרקון הרחוב',d:'הדאש נטען מהר, ומיד אחריו אי אפשר לחטוף ממך',price:600},
  seoul:{n:'סטייל סיאול',d:'דריבל מהיר ותנועה חכמה: אחרי כל סיבוב מקבלים פרץ מהירות',price:500},
  legend:{n:'שחקן אגדה',d:'מד העוצמה מתמלא פי 1.4, הדאש נטען מהר ב-25%, ועוד 20% סטנגות בסוף משחק',price:0,prem:'street_legend'}};
-/* skills: bought once per character, used in a match by spending part of the energy bar. use = percent of the bar, k = the button that triggers it */
+/* skills: sold in the Android app (skill_* in store.js) and open to every character of the account; used in a match by spending part of the energy bar. use = percent of the bar, k = the button that triggers it */
 const SK={
- run:{n:'ספרינט רחוב',d:'הדאש הופך לריצה מהירה במיוחד של 2 שניות',k:'dash',use:30,price:150},
- pass:{n:'פס מדויק',d:'מסירה חזקה וישרה לחבר, ושחקני היריבה לא חוטפים אותה בדרך',k:'pass',use:30,price:180},
- tackle:{n:'תיקול נקי',d:'תיקול מהיר וארוך שלא נופל בסיבוב, והכדור נשאר אצלך',k:'tackle',use:35,price:180},
- spin:{n:'סיבוב קסם',d:'סיבוב עם הכדור, ולזמן קצר אי אפשר לחטוף ממך',k:'tackle',use:35,price:220},
- shot:{n:'בעיטה עוצמתית',d:'בעיטה חזקה ומדויקת בלי להחזיק את הכפתור. עובד גם בוולה ובנגיחה',k:'shoot',use:50,price:250}};
+ run:{n:'ספרינט רחוב',d:'הדאש הופך לריצה מהירה במיוחד של 2 שניות',k:'dash',use:30},
+ pass:{n:'פס מדויק',d:'מסירה חזקה וישרה לחבר, ושחקני היריבה לא חוטפים אותה בדרך',k:'pass',use:30},
+ tackle:{n:'תיקול נקי',d:'תיקול מהיר וארוך שלא נופל בסיבוב, והכדור נשאר אצלך',k:'tackle',use:35},
+ spin:{n:'סיבוב קסם',d:'סיבוב עם הכדור, ולזמן קצר אי אפשר לחטוף ממך',k:'tackle',use:35},
+ shot:{n:'בעיטה עוצמתית',d:'בעיטה חזקה ומדויקת בלי להחזיק את הכפתור. עובד גם בוולה ובנגיחה',k:'shoot',use:50}};
 const kit=(o)=>({cut:'tee',c:o.a,n:'#fff',nb:'#0000',num:'',...o});
 const CAT={top:'חולצה',bot:'מכנסיים',shoe:'נעליים',hat:'כובע',chain:'שרשרת',wrist:'יד',tat:'קעקוע',acc:'אקססוריז',ball:'כדור'};
 const SHOP={
