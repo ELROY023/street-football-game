@@ -25,11 +25,11 @@
 
 ## סדר ההפעלה
 
-1. **Google Play Console**: פותחים חשבון מפתח ופרופיל תשלומים.
+1. ✅ **Google Play Console**: החשבון פתוח, 12 המוצרים פעילים, והגרסה הראשונה ב-Internal testing.
 2. **Firebase**: מפרסמים מחדש את `database.rules.json` בלשונית Rules.
 3. **חשבון שירות**: יוצרים ב-Google Cloud של הפרויקט, מפעילים את Google Play Android Developer API, ומזמינים את כתובת החשבון ב-Play Console עם הרשאה לצפייה בנתונים פיננסיים ולניהול הזמנות. נותנים לו ב-Google Cloud את התפקיד Firebase Realtime Database Admin. קובץ המפתח סודי ואסור להעלות אותו למאגר.
 4. **שרת האימות** (Cloudflare Workers), מתוך `server/`: `npx wrangler deploy`, ואז `npx wrangler secret put SERVICE_ACCOUNT` ומדביקים את תוכן קובץ המפתח.
-5. **האפליקציה**, מתוך `android/`: `npx @bubblewrap/cli update`, ואז `npx @bubblewrap/cli build`. שומרים את `android.keystore` והסיסמה במקום בטוח מחוץ למאגר.
+5. ✅ **האפליקציה**: GitHub בונה אותה אחרי כל שינוי ב-`android/` ושומר את `app-release.aab` (לא חתום) בענף `build`. חותמים במחשב במפתח ההעלאה. לפני כל העלאה נוספת מעלים את `versionCode` ב-`android/app/build.gradle`.
 6. **קישור האתר לאפליקציה**: מאגר בשם `elroy023.github.io` עם הקובץ `.well-known/assetlinks.json` (וקובץ `.nojekyll`). את התוכן מעתיקים מ-Play Console, במסך חתימת האפליקציה.
 7. ב-`config.js` ממלאים את `verify` בכתובת של השרת, ואחרי הפרסום את `app` בקישור לחנות.
 8. בודקים עם חשבון בודק רישיונות: קנייה, ביטול, תשלום ממתין, סגירת האפליקציה באמצע, וכניסה עם Google בתוך האפליקציה.
