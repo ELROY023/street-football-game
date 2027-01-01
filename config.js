@@ -8,6 +8,6 @@ window.FIREBASE_CONFIG = {
 };
 /* חנות בכסף אמיתי. verify: כתובת שרת האימות (server/). app: קישור לאפליקציה ב-Google Play. כל עוד verify ריק אי אפשר לקנות. */
 window.STORE_CONFIG = {
-  verify: "",
+  verify: "https://street-football-verify.elroy024.workers.dev/",
   app: ""
 };
