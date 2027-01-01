@@ -6,3 +6,8 @@ window.FIREBASE_CONFIG = {
   projectId: "street-football-978c4",
   appId: "1:506177972101:web:fb983a9a3ecf7e340986ec"
 };
+/* חנות בכסף אמיתי. verify: כתובת שרת האימות (server/). app: קישור לאפליקציה ב-Google Play. כל עוד verify ריק אי אפשר לקנות. */
+window.STORE_CONFIG = {
+  verify: "",
+  app: ""
+};

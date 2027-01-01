@@ -1,4 +1,4 @@
-/* The five street players, the shop, abilities and prices. Money is "stangot" (סטנגות), earned only by playing. */
+/* The five street players, the shop, abilities and prices. Money is "stangot" (סטנגות), earned by playing or bought in the Android app. Items with a fifth field are premium: that field names what unlocks them (see store.js). */
 const Items=(()=>{
 const STAT={pace:'מהירות',drib:'דריבל',ctrl:'שליטה',pass:'מסירה',shot:'בעיטה',phys:'כוח פיזי',street:'כדורגל רחוב'};
 const HEROES=[
@@ -19,7 +19,8 @@ const AB={
  box:{n:'קוסם הרחבה',d:'בעיטות מתוך הרחבה חזקות ומדויקות יותר',price:500},
  power:{n:'כוח רחוב',d:'שילוב של כוח, מהירות ונוכחות: חצי מהתיקולים עליך נהדפים, והתיקול שלך ארוך יותר',price:500},
  dragon:{n:'דרקון הרחוב',d:'הדאש נטען מהר, ומיד אחריו אי אפשר לחטוף ממך',price:600},
- seoul:{n:'סטייל סיאול',d:'דריבל מהיר ותנועה חכמה: אחרי כל סיבוב מקבלים פרץ מהירות',price:500}};
+ seoul:{n:'סטייל סיאול',d:'דריבל מהיר ותנועה חכמה: אחרי כל סיבוב מקבלים פרץ מהירות',price:500},
+ legend:{n:'שחקן אגדה',d:'מד הסטייל מתמלא פי 1.4, הדאש נטען מהר ב-25%, ועוד 20% סטנגות בסוף משחק',price:0,prem:'street_legend'}};
 const kit=(o)=>({cut:'tee',c:o.a,n:'#fff',nb:'#0000',num:'',...o});
 const CAT={top:'חולצה',bot:'מכנסיים',shoe:'נעליים',hat:'כובע',chain:'שרשרת',wrist:'יד',tat:'קעקוע',acc:'אקססוריז',ball:'כדור'};
 const SHOP={
@@ -38,6 +39,13 @@ SHOP.bot.push(['wshort','שורט לבן',110,{sh:'#eeeeec',sc:'#17181c',sside:1
 for(const c of['top','bot'])SHOP[c]=[SHOP[c][0],...SHOP[c].slice(1).sort((a,b)=>a[2]-b[2])];
 SHOP.tat.push(['kcrown','כתר מלכים',120,{art:'kcrown'}],['compass','מצפן',130,{art:'compass'}],['tiger','טיגריס',140,{art:'tiger'}],['roses','שושנים',140,{art:'roses'}],['kinglion','אריה עם כתר',150,{art:'kinglion'}],['tribal','שבטי',150,{art:'tribal'}],['wings','כנפיים',160,{art:'wings'}],['tdragon','דרקון',170,{art:'tdragon'}],['skull','גולגולת עם כתר',180,{art:'skull'}]);SHOP.tat=[SHOP.tat[0],...SHOP.tat.slice(1).sort((a,b)=>a[2]-b[2])];
 SHOP.acc=[['','בלי',0,null],['shades','משקפי שמש',120,{kind:'glass',a:'#16171b',l:'#0b0c10'}],['sweat','סרט מצח',90,{kind:'head',a:'#ecebe6',c:'#16171b'}],['white','משקפיים לבנים',160,{kind:'glass',a:'#f2f1ec',l:'#1a2a4a'}],['blue','עדשות כחולות',220,{kind:'glass',a:'#16171b',l:'#1d6fd0'}],['sweatb','סרט מצח שחור',90,{kind:'head',a:'#16171b',c:'#f2bd16'}],['goldlens','עדשות זהב',420,{kind:'glass',a:'#16171b',l:'#e0a21c'}]];
+/* premium look: no stat bonus, price 0, opened by street_gold */
+const LOOK={top:'pgold',bot:'pgold',shoe:'pgold',hat:'pgold',acc:'pgold'};
+SHOP.top.push(['pgold','זהב הרחוב',0,kit({a:'#121317',b:'#f2bd16',c:'#f2bd16',pat:'bolts',num:'1',n:'#fff3c4',nb:'#5a3f00',big:1,crown:'#fff3c4'}),'street_gold']);
+SHOP.bot.push(['pgold','טרנינג זהב הרחוב',0,{long:1,sh:'#121317',sc:'#f2bd16',sside:1,art:'dragon',scrown:'#f2bd16'},'street_gold']);
+SHOP.shoe.push(['pgold','נעלי זהב הרחוב',0,{a:'#16171b',b:'#f2bd16',c:'#f2bd16',t:'#f2bd16'},'street_gold']);
+SHOP.hat.push(['pgold','כובע זהב הרחוב',0,{kind:'cap',a:'#e0ae2c',c:'#17181c'},'street_gold']);
+SHOP.acc.push(['pgold','משקפי זהב הרחוב',0,{kind:'glass',a:'#e0ae2c',l:'#17181c'},'street_gold']);
 const find=(c,id)=>SHOP[c].find(i=>i[0]==id)||SHOP[c][0];
 const gear=(eq,h)=>{const g={ear:h.ear};for(const c in CAT){const v=find(c,eq[c])[3];if(v)g[c]=v}if(g.wrist&&g.wrist.two)g.wrist2=g.wrist.two;g.kitSock=eq.bot=='kit';return g};
 /* bought items add a little: speed, accuracy, style. Points follow price, split by what the item is */
@@ -45,4 +53,4 @@ const BW={top:[1,0,2],bot:[2,0,0,1],shoe:[2,1,0],hat:[0,1,2],chain:[0,0,1],wrist
 const bonus=(c,id)=>{const p=find(c,id)[2],w=BW[c],o=[0,0,0,0];let n=p?Math.max(1,Math.min(4,Math.round(p/130))):0;for(let k=0;n>0;n--){let b=0,m=-9;for(let i=0;i<4;i++)if(w[i]&&w[i]/(o[i]+1)>m){m=w[i]/(o[i]+1);b=i}o[b]++}return o};
 const upCost=v=>v>=99?0:v<85?40:v<92?70:v<96?120:200;
 const COURTS=[['','מגרש שכונתי',0],['asphalt','מגרש אספלט',180],['grass','מגרש דשא',220],['park','מגרש פארק',240],['beach','מגרש חוף',250],['rain','מגרש גשם',280],['hall','אולם',300],['winter','מגרש חורף',320],['roof','מגרש גג',350],['cage','כלוב ניאון',380],['vip','מגרש VIP',450],['stadium','אצטדיון',600],['neon','מגרש מיוחד',800]];
-return{COURTS,bonus,STAT,HEROES,AB,CAT,SHOP,find,gear,upCost}})();
+return{LOOK,COURTS,bonus,STAT,HEROES,AB,CAT,SHOP,find,gear,upCost}})();

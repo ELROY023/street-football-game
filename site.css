@@ -2,3 +2,12 @@
 #gate>div{width:min(400px,100%);display:grid;gap:14px;justify-items:stretch}#gate .gt{font:700 72px/.9 Karantina,Rubik,sans-serif;color:#ffd60a}#gate p{margin:0;font-size:17px}#gate .ge{color:#ffb4a8;font-size:15px}#gate .ge:empty{display:none}
 #gate .gg{display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;border-radius:12px;background:#fff;color:#1f1f1f;font:600 18px Rubik,sans-serif}#gate .gg:disabled{opacity:.6}#gate .gs{min-height:48px;border-radius:12px;border:2px solid #565f70;color:#fff;font:600 16px Rubik,sans-serif;background:#141a26}#gate a,.acc a{color:#c3cad8;font-size:14px;padding:10px}
 .acc{display:grid;gap:8px;margin-bottom:12px;padding:10px 12px;border:1px solid #36415a;border-radius:12px;background:#131824}.acc p{font-size:15px;overflow-wrap:anywhere}.acc button{min-height:46px;border-radius:10px;background:#28324a;color:#fff;font-weight:600}.acc .y{background:#ffd60a;color:#14100a}.acc .del{background:none;color:#ffb4a8;text-decoration:underline}
+
+/* real-money shop */
+@media(orientation:portrait){#nav:has([data-tab=vip]){grid-template-columns:repeat(8,minmax(0,1fr))}#nav:has([data-tab=vip]) button{font-size:11px}}
+@media(orientation:landscape) and (max-height:560px){#nav:has([data-tab=vip]) button{min-height:27px;height:27px}#nav:has([data-tab=vip]){gap:3px;align-content:end}}
+#nav [data-tab=vip]:not([aria-selected=true]) svg,#nav [data-tab=vip]:not([aria-selected=true]){color:#ffd24a}
+.vc{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-bottom:8px;padding:12px;border-radius:12px;border:1px solid #36415a;background:#161c2a}.vc.top{border-color:#ffb300;background:#2b2408}.vc b{font-size:19px}.vc p{font-size:14px;color:#d6dce8}.vc small{font-size:13px;color:#ffd24a}
+.vb{min-height:46px;min-width:86px;padding:4px 14px;border-radius:10px;background:#ffd60a;color:#14100a;font-weight:800;font-size:16px}.vb:disabled{background:#3a4252;color:#e3e8f1}.vb.got{background:#28324a;color:#fff}.vb.wide{display:grid;place-items:center;width:100%;text-decoration:none;margin-bottom:8px}
+.vp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.vp>div{display:grid;justify-items:center;gap:6px;padding:12px 6px;border-radius:12px;border:1px solid #36415a;background:#161c2a}.vp .ci{width:34px;height:34px}.vp b{font-size:20px}.vp .vb{width:100%;min-width:0;padding:4px}
+.vn{margin:0 0 8px;padding:10px 12px;border-radius:10px;background:#1d2536;font-size:15px}.it.prem{border-color:#b8860b}
