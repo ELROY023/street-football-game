@@ -13,14 +13,21 @@ const HEROES=[
 const PERSON={cam:0,lw:1,rw:2,cm:3,eliran:4,jamal:5,li:6,kay:7};HEROES.forEach(h=>{h.person=PERSON[h.id];h.eq={ball:'classic',acc:'',...h.eq}});
 const AB={
  tight:{n:'כבר מהשכונה',d:'שליטה מיוחדת בכדור במרחבים צפופים: יריבים צריכים להגיע קרוב יותר כדי לחטוף',price:350},
- king:{n:'מלך הרחוב',d:'מד הסטייל מתמלא מהר יותר, והבומבה מגיעה קודם',price:350},
+ king:{n:'מלך הרחוב',d:'מד העוצמה מתמלא מהר יותר, והבומבה מגיעה קודם',price:350},
  drib:{n:'דריבל שכונתי',d:'הסיבוב ארוך יותר ונטען מהר, ולא מאטים עם הכדור',price:500},
  maestro:{n:'בונה משחק',d:'המסירות מהירות ומדויקות יותר, ועל בישול מקבלים כפול',price:350},
  box:{n:'קוסם הרחבה',d:'בעיטות מתוך הרחבה חזקות ומדויקות יותר',price:500},
  power:{n:'כוח רחוב',d:'שילוב של כוח, מהירות ונוכחות: חצי מהתיקולים עליך נהדפים, והתיקול שלך ארוך יותר',price:500},
  dragon:{n:'דרקון הרחוב',d:'הדאש נטען מהר, ומיד אחריו אי אפשר לחטוף ממך',price:600},
  seoul:{n:'סטייל סיאול',d:'דריבל מהיר ותנועה חכמה: אחרי כל סיבוב מקבלים פרץ מהירות',price:500},
- legend:{n:'שחקן אגדה',d:'מד הסטייל מתמלא פי 1.4, הדאש נטען מהר ב-25%, ועוד 20% סטנגות בסוף משחק',price:0,prem:'street_legend'}};
+ legend:{n:'שחקן אגדה',d:'מד העוצמה מתמלא פי 1.4, הדאש נטען מהר ב-25%, ועוד 20% סטנגות בסוף משחק',price:0,prem:'street_legend'}};
+/* skills: bought once per character, used in a match by spending part of the energy bar. use = percent of the bar, k = the button that triggers it */
+const SK={
+ run:{n:'ספרינט רחוב',d:'הדאש הופך לריצה מהירה במיוחד של 2 שניות',k:'dash',use:30,price:150},
+ pass:{n:'פס מדויק',d:'מסירה חזקה וישרה לחבר, ושחקני היריבה לא חוטפים אותה בדרך',k:'pass',use:30,price:180},
+ tackle:{n:'תיקול נקי',d:'תיקול מהיר וארוך שלא נופל בסיבוב, והכדור נשאר אצלך',k:'tackle',use:35,price:180},
+ spin:{n:'סיבוב קסם',d:'סיבוב עם הכדור, ולזמן קצר אי אפשר לחטוף ממך',k:'tackle',use:35,price:220},
+ shot:{n:'בעיטה עוצמתית',d:'בעיטה חזקה ומדויקת בלי להחזיק את הכפתור. עובד גם בוולה ובנגיחה',k:'shoot',use:50,price:250}};
 const kit=(o)=>({cut:'tee',c:o.a,n:'#fff',nb:'#0000',num:'',...o});
 const CAT={top:'חולצה',bot:'מכנסיים',shoe:'נעליים',hat:'כובע',chain:'שרשרת',wrist:'יד',tat:'קעקוע',acc:'אקססוריז',ball:'כדור'};
 const SHOP={
@@ -53,4 +60,4 @@ const BW={top:[1,0,2],bot:[2,0,0,1],shoe:[2,1,0],hat:[0,1,2],chain:[0,0,1],wrist
 const bonus=(c,id)=>{const p=find(c,id)[2],w=BW[c],o=[0,0,0,0];let n=p?Math.max(1,Math.min(4,Math.round(p/130))):0;for(let k=0;n>0;n--){let b=0,m=-9;for(let i=0;i<4;i++)if(w[i]&&w[i]/(o[i]+1)>m){m=w[i]/(o[i]+1);b=i}o[b]++}return o};
 const upCost=v=>v>=99?0:v<85?40:v<92?70:v<96?120:200;
 const COURTS=[['','מגרש שכונתי',0],['asphalt','מגרש אספלט',180],['grass','מגרש דשא',220],['park','מגרש פארק',240],['beach','מגרש חוף',250],['rain','מגרש גשם',280],['hall','אולם',300],['winter','מגרש חורף',320],['roof','מגרש גג',350],['cage','כלוב ניאון',380],['vip','מגרש VIP',450],['stadium','אצטדיון',600],['neon','מגרש מיוחד',800]];
-return{LOOK,COURTS,bonus,STAT,HEROES,AB,CAT,SHOP,find,gear,upCost}})();
+return{SK,LOOK,COURTS,bonus,STAT,HEROES,AB,CAT,SHOP,find,gear,upCost}})();

@@ -6,7 +6,7 @@ const C=window.STORE_CONFIG||{},PAY='https://play.google.com/billing',S=window.S
 const SKUS=[
  {id:'legend_bundle',kind:'once',gives:['street_gold','street_legend'],n:'מלך השכונה',d:'זהב הרחוב ושחקן אגדה ביחד, במחיר מוזל',ils:29.9,was:34.8},
  {id:'street_gold',kind:'once',gives:['street_gold'],n:'זהב הרחוב',d:'סט מלא בשחור וזהב: חולצה, טרנינג, נעליים, כובע ומשקפיים. מראה בלבד, לכל הדמויות',ils:14.9},
- {id:'street_legend',kind:'once',gives:['street_legend'],n:'שחקן אגדה',d:'יכולת מיוחדת: מד הסטייל מתמלא פי 1.4, הדאש נטען מהר ב-25%, ועוד 20% סטנגות בסוף משחק',ils:19.9},
+ {id:'street_legend',kind:'once',gives:['street_legend'],n:'שחקן אגדה',d:'יכולת מיוחדת: מד העוצמה מתמלא פי 1.4, הדאש נטען מהר ב-25%, ועוד 20% סטנגות בסוף משחק',ils:19.9},
  {id:'stangot_500',kind:'pack',coins:500,n:'500 סטנגות',ils:4.9},
  {id:'stangot_1200',kind:'pack',coins:1200,n:'1,200 סטנגות',ils:9.9},
  {id:'stangot_3000',kind:'pack',coins:3000,n:'3,000 סטנגות',ils:19.9}];
